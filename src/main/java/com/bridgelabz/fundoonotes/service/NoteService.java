@@ -1,19 +1,14 @@
 package com.bridgelabz.fundoonotes.service;
 
-import com.bridgelabz.fundoonotes.dto.NoteRequestDto;
-import com.bridgelabz.fundoonotes.dto.NoteResponseDto;
-
-import java.util.List;
+import com.bridgelabz.fundoonotes.entity.Note;
 
 public interface NoteService {
 
-    NoteResponseDto createNote(Long userId, NoteRequestDto dto);
+    Note createNote(Note note);
 
-    List<NoteResponseDto> getAllNotes(Long userId);
+    Note getNoteById(Long id);
 
-    // ✏️ UPDATE
-    NoteResponseDto updateNote(Long userId, Long noteId, NoteRequestDto dto);
+    Note updateNote(Long id, Note note);
 
-    // 🗑️ DELETE
-    void deleteNote(Long userId, Long noteId);
+    String deleteNote(Long id);
 }

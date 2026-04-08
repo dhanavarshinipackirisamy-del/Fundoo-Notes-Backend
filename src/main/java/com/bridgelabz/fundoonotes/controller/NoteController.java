@@ -1,64 +1,38 @@
 package com.bridgelabz.fundoonotes.controller;
 
-import com.bridgelabz.fundoonotes.dto.NoteRequestDto;
-import com.bridgelabz.fundoonotes.dto.NoteResponseDto;
+import com.bridgelabz.fundoonotes.entity.Note;
 import com.bridgelabz.fundoonotes.service.NoteService;
-import com.bridgelabz.fundoonotes.util.TokenUtil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/api/notes")
+@RequestMapping("/notes")
 public class NoteController {
 
-    private final NoteService service;
-    private final TokenUtil tokenUtil;
+    @Autowired
+    private NoteService noteService;
 
-    public NoteController(NoteService service, TokenUtil tokenUtil) {
-        this.service = service;
-        this.tokenUtil = tokenUtil;
-    }
-
-    // 🔹 CREATE
+    // CREATE
     @PostMapping
-    public NoteResponseDto createNote(
-            @RequestHeader("Authorization") String token,
-            @RequestBody NoteRequestDto dto) {
-
-        Long userId = tokenUtil.decodeToken(token);
-        return service.createNote(userId, dto);
+    public Note create(@RequestBody Note note) {
+        return noteService.createNote(note);
     }
 
-    // 🔹 GET ALL
-    @GetMapping
-    public List<NoteResponseDto> getAllNotes(
-            @RequestHeader("Authorization") String token) {
-
-        Long userId = tokenUtil.decodeToken(token);
-        return service.getAllNotes(userId);
+    // GET
+    @GetMapping("/{id}")
+    public Note get(@PathVariable Long id) {
+        return noteService.getNoteById(id);
     }
 
-    // ✏️ UPDATE
-    @PutMapping("/{noteId}")
-    public NoteResponseDto updateNote(
-            @RequestHeader("Authorization") String token,
-            @PathVariable Long noteId,
-            @RequestBody NoteRequestDto dto) {
-
-        Long userId = tokenUtil.decodeToken(token);
-        return service.updateNote(userId, noteId, dto);
+    // UPDATE
+    @PutMapping("/{id}")
+    public Note update(@PathVariable Long id, @RequestBody Note note) {
+        return noteService.updateNote(id, note);
     }
 
-    // 🗑️ DELETE
-    @DeleteMapping("/{noteId}")
-    public String deleteNote(
-            @RequestHeader("Authorization") String token,
-            @PathVariable Long noteId) {
-
-        Long userId = tokenUtil.decodeToken(token);
-        service.deleteNote(userId, noteId);
-
-        return "Note deleted successfully";
+    // DELETE
+    @DeleteMapping("/{id}")
+    public String delete(@PathVariable Long id) {
+        return noteService.deleteNote(id);
     }
 }
